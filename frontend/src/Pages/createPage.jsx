@@ -1,11 +1,12 @@
 import React from 'react'
 
-const createPage = () => {
+const CreatePage = () => {
   return (
     <div>
-      
+      Hello
     </div>
   )
 }
 
-export default createPage
+export default CreatePage
+  
