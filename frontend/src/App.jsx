@@ -1,16 +1,17 @@
 import React from 'react'
-import Hompage from './Pages/Hompage'
-import CreatePage from './Pages/CreatePage'
-import NoteDetail from './Pages/NoteDetail' 
-import { Routes,Route } from "react-router"
+import { Routes, Route } from "react-router";
+import Hompage from './Pages/Hompage';
+import CreatePage from './Pages/createPage';
+import NoteDetail from './Pages/noteDetail';
+
 
 const App = () => {
   return (
-    <div>
+    <div data-theme="forest">
       <Routes>
         <Route path="/" element={<Hompage />} />
         <Route path="/create" element={<CreatePage />} />
-        <Route path="/note/:id" element={<NoteDetail/>} />
+        <Route path="/note/:id" element={<NoteDetail />} />
       </Routes>
     </div>
   )

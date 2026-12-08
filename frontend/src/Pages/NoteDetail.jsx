@@ -1,11 +1,10 @@
 import React from 'react'
+import NoteDetail from '../components/NoteDetail'
 
-const NoteDetail = () => {
+const NoteDetailPage = () => {
   return (
-    <div>
-      <p>Damn, okay</p>
-    </div>
+    <NoteDetail />
   )
 }
 
-export default NoteDetail
+export default NoteDetailPage

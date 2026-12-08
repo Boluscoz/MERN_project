@@ -54,7 +54,7 @@ async function notesDelete (req,res) {
 async function notesPatched (req,res) {
     try {
         const { title,content } = req.body
-        const patchedNote = await Note.findById(req.params.id, {title,content}, {new: true});
+        const patchedNote = await Note.findByIdAndUpdate(req.params.id, {title,content}, {new: true});
         if (!patchedNote) {
             return res.status(404).json({message:'Note not found'});
         }
