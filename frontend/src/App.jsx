@@ -2,7 +2,7 @@ import React from 'react'
 import { Routes, Route } from "react-router";
 import Hompage from './Pages/Hompage';
 import CreatePage from './Pages/createPage';
-import NoteDetail from './Pages/noteDetail';
+import NoteDetail from './Pages/NoteDetail';
 
 
 const App = () => {

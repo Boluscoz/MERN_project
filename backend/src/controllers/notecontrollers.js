@@ -11,6 +11,19 @@ async function notesRead (req,res) {
     }
 };
 
+async function notesReadById (req,res) {
+    try {
+        const note = await Note.findById(req.params.id);
+        if (!note) {
+            return res.status(404).json({message:'Note not found'});
+        }
+        res.status(200).json(note);
+    } catch (error) {
+        console.error("Error in notesReadById controller",error);
+        res.status(500).json({message:'Internal server error'});
+    }
+};
+
 async function notesCreate (req,res) {
     try {
         const {title, content} = req.body;
@@ -65,4 +78,4 @@ async function notesPatched (req,res) {
     }
 };
 
-module.exports = { notesRead, notesCreate, notesUpdate, notesDelete, notesPatched };
+module.exports = { notesRead, notesCreate, notesUpdate, notesDelete, notesPatched, notesReadById };
