@@ -10,6 +10,7 @@ const NoteDetail = () => {
   const [error, setError] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [editing, setEditing] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [editTitle, setEditTitle] = useState('')
   const [editContent, setEditContent] = useState('')
 
@@ -56,7 +57,7 @@ const NoteDetail = () => {
   }
 
   const handleEdit = async () => {
-    setEditing(true)
+    setSaving(true)
     try {
       const response = await fetch(`http://localhost:5001/api/notes/${id}`, {
         method: 'PUT',
@@ -70,6 +71,7 @@ const NoteDetail = () => {
     } catch (err) {
       alert(err.message)
     } finally {
+      setSaving(false)
       setEditing(false)
     }
   }
@@ -123,9 +125,9 @@ const NoteDetail = () => {
           </button>
         </div>
         <div className="flex-none flex items-center gap-2">
-          <button onClick={startEdit} className="btn btn-ghost btn-sm gap-1" disabled={editing || deleting}>
+          <button onClick={startEdit} className="btn btn-ghost btn-sm gap-1" disabled={saving || deleting}>
             <Edit className="h-4 w-4" />
-            <span className="hidden sm:inline">{editing ? 'Saving...' : 'Edit'}</span>
+            <span className="hidden sm:inline">{saving ? 'Saving...' : 'Edit'}</span>
           </button>
           <button onClick={handleDelete} className="btn btn-ghost btn-sm btn-error gap-1" disabled={deleting}>
             <Trash2 className="h-4 w-4" />
@@ -158,7 +160,7 @@ const NoteDetail = () => {
                 />
               </div>
               <div className="flex items-center gap-2">
-                <button type="submit" className="btn btn-primary" disabled={editing}>
+                <button type="submit" className="btn btn-primary" disabled={saving}>
                   Save
                 </button>
                 <button
